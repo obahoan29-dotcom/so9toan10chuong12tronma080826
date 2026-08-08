@@ -324,13 +324,21 @@
                 else if (q.type === "true_false") {
                     hasP2 = true;
                     let rowsHTML = "";
-                    q.statements.forEach(st => {
+                    
+                    // TRÁO CÁC MỆNH ĐỀ CỦA CÂU ĐÚNG SAI
+                    shuffleArray(q.statements);
+                    const tfLabels = ["a", "b", "c", "d"];
+
+                    q.statements.forEach((st, sIdx) => {
                         const subKey = `q${q.id}_${st.id}`;
                         ANSWER_KEY[subKey] = st.correct ? "Đúng" : "Sai";
 
+                        // Gán nhãn hiển thị mới a), b), c), d) theo đúng vị trí sau khi tráo
+                        st.displayLabel = tfLabels[sIdx] || st.id;
+
                         rowsHTML += `
                             <tr id="tr-${q.id}${st.id}">
-                                <td>${st.id}) ${st.statement}</td>
+                                <td>${st.displayLabel}) ${st.statement}</td>
                                 <td><input type="radio" name="${subKey}" value="Đúng" onclick="playClickSound()"></td>
                                 <td><input type="radio" name="${subKey}" value="Sai" onclick="playClickSound()"></td>
                             </tr>
@@ -561,7 +569,9 @@
                         } else {
                             dataArray.push(`${q.id}${st.id}-${userAns} [SAI-ĐÁ:${correctAns}]`);
                         }
-                        feedbackArr.push(`${st.id}-${correctAns}`);
+                        
+                        let showLabel = st.displayLabel || st.id;
+                        feedbackArr.push(`${showLabel}-${correctAns}`);
                     });
 
                     let qScore = 0;
