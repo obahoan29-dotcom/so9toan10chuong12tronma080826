@@ -6,13 +6,13 @@ const examData =
   "title": "🌸ĐỀ SỐ 09 - HỆ BẤT PHƯƠNG TRÌNH BẬC NHẤT 2 ẨN💗",
 
   "ANH GÕ MẬT KHẨU BÀI THI VÀO ĐÂY (ĐỂ TRỐNG \"\" NẾU CHO VÀO TỰ DO)": "password",
-  "password": "0808",
+  "password": "",
 
   "ANH GÕ THỜI GIAN LÀM BÀI (PHÚT) VÀO ĐÂY": "timeLimitMinutes",
   "timeLimitMinutes": 25,
 
   "ANH GÕ SỐ LẦN ĐƯỢC LÀM BÀI VÀO ĐÂY (ĐỂ TRỐNG \"\" LÀ THI VÔ HẠN LẦN)": "maxAttempts",
-  "maxAttempts": "1",
+  "maxAttempts": "",
 
   "ANH GÕ SỐ PHÚT TỰ ĐỘNG MỞ KHÓA VÔ HẠN LẦN LÀM BÀI VÀO ĐÂY": "unlimitedAfterMins",
   "unlimitedAfterMins": 180,
